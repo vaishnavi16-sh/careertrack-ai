@@ -14,7 +14,14 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    'https://careertrack-f3ywidbda-myproject-1137.vercel.app',
+    'https://careertrack-ai-three.vercel.app'
+  ],
+  credentials: true
+}));
+
 app.use(express.json({ limit: '10mb' }));
 
 // Routes
