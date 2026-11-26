@@ -23,6 +23,8 @@ app.use(cors({
   credentials: true
 }));
 
+app.options('/{*splat}', cors());
+
 app.use(express.json({ limit: '10mb' }));
 
 // Routes
