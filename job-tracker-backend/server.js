@@ -17,7 +17,8 @@ const app = express();
 app.use(cors({
   origin: [
     'https://careertrack-f3ywidbda-myproject-1137.vercel.app',
-    'https://careertrack-ai-three.vercel.app'
+    'https://careertrack-ai-three.vercel.app',
+    /\.vercel\.app$/
   ],
   credentials: true
 }));
