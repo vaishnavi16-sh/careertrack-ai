@@ -14,16 +14,20 @@ connectDB();
 
 const app = express();
 
-app.use(cors({
+const corsOptions = {
   origin: [
+    'http://localhost:5173',
+    'https://careertrack-4lb0vf4go-myproject-1137.vercel.app',
     'https://careertrack-f3ywidbda-myproject-1137.vercel.app',
     'https://careertrack-ai-three.vercel.app',
     /\.vercel\.app$/
   ],
-  credentials: true
-}));
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+};
 
-app.options('/{*splat}', cors());
+app.use(cors(corsOptions));
 
 app.use(express.json({ limit: '10mb' }));
 
