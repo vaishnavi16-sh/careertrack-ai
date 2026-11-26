@@ -1,3 +1,4 @@
+import { authHeaders } from './session';
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 // Backend returns Mongo documents (_id); the UI works with `id`.
